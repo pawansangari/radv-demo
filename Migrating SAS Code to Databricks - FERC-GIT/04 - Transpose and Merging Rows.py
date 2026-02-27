@@ -156,7 +156,7 @@
 # MAGIC def null_to_zero(df):
 # MAGIC     numeric_columns = [c for c, t in df.dtypes if t == 'int' or t == 'double' or t == 'bigint']
 # MAGIC     for column in numeric_columns:
-# MAGIC         df = df.withColumn(column, when(col(column).isNull(), 0).otherwise(col(column)))
+# MAGIC         df = df.withColumn(column, F.when(F.col(column).isNull(), 0).otherwise(F.col(column)))
 # MAGIC     return df
 
 # COMMAND ----------
